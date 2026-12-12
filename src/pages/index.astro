@@ -1,0 +1,108 @@
+---
+import "../styles/global.css";
+import portrait from "../assets/keks-und-chini.webp";
+
+const favicon = `${import.meta.env.BASE_URL.replace(/\/?$/, "/")}favicon.svg`;
+---
+
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#183c31">
+  <meta name="description" content="Ein Weihnachtsgruß auf vier Pfoten von Keks und Chini aus der Spixstraße.">
+  <meta property="og:title" content="Weihnachtspost von Keks &amp; Chini">
+  <meta property="og:description" content="In der Spixstraße wartet eine kleine Weihnachtsüberraschung auf euch.">
+  <title>Weihnachtspost von Keks &amp; Chini</title>
+  <link rel="icon" href={favicon} type="image/svg+xml">
+</head>
+<body>
+  <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="paw" viewBox="0 0 32 32"><g fill="currentColor"><ellipse cx="6.1" cy="12.6" rx="3.15" ry="4.25" transform="rotate(-25 6.1 12.6)"/><ellipse cx="12" cy="7.5" rx="3.25" ry="4.75" transform="rotate(-10 12 7.5)"/><ellipse cx="20.2" cy="7.5" rx="3.25" ry="4.75" transform="rotate(10 20.2 7.5)"/><ellipse cx="26" cy="12.6" rx="3.1" ry="4.25" transform="rotate(25 26 12.6)"/><path d="M7.1 23.2c0-3.1 2.5-4.9 4.1-7.5 2-3.3 7.5-3.6 9.6.1 1.4 2.4 4.2 4.6 4.2 7.4 0 3.9-3.3 5.2-6 4.1-2.6-1-3.4-1-5.8 0-3.5 1.3-6.1-.6-6.1-4.1z"/></g></symbol>
+    <symbol id="envelope" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><rect x="2.5" y="5" width="19" height="14" rx="1.7"/><path d="m3.3 6 8.7 7 8.7-7"/></g></symbol>
+    <symbol id="book" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M12 5.6C8.7 3.9 5.6 3.9 2.5 5v13c3.2-.9 6.3-.9 9.5 1.1 3.2-2 6.3-2 9.5-1.1V5c-3.1-1.1-6.2-1.1-9.5.6ZM12 5.6v13.5"/></g></symbol>
+  </svg>
+
+  <div class="shell">
+    <header>
+      <a class="brand" href="#karte" aria-label="Pfotenpost, zur Vorderseite"><span class="brand-icon"><svg aria-hidden="true"><use href="#paw"/></svg></span>Pfotenpost</a>
+      <nav aria-label="Seitennavigation">
+        <a href="#album" class="album-link"><svg class="icon" aria-hidden="true"><use href="#book"/></svg>Katzenalbum</a>
+      </nav>
+    </header>
+
+    <main>
+      <div class="paper">
+        <div class="paper-frame" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+        <section id="karte" class="panel cover" aria-labelledby="cover-title">
+          <div class="kicker"><span aria-hidden="true">✦</span> Weihnachten 2026</div>
+          <h1 id="cover-title" tabindex="-1">Frohe<br><em>Miaunachten!</em></h1>
+          <p class="lead">Wir haben euch etwas unter den Baum gelegt. Packt es aus!<br><span class="signature">Eure Keks &amp; Chini</span></p>
+          <div class="action"><a class="button" href="#brief"><svg class="icon" aria-hidden="true"><use href="#envelope"/></svg>Karte öffnen</a></div>
+          <div class="portrait" role="img" aria-label="Weihnachtsillustration von Keks und Chini mit Schals im Schnee.">
+            <div class="art-corner">✧</div>
+            <div class="print"><img src={portrait.src} fetchpriority="high" width={portrait.width} height={portrait.height} alt=""></div>
+            <div class="postmark" aria-hidden="true"><span>PFOTENPOST</span><svg><use href="#paw"/></svg><b>SPIXSTRASSE</b></div>
+          </div>
+        </section>
+
+        <section id="brief" class="panel letter" aria-labelledby="letter-title" hidden>
+          <div class="little-mark" aria-hidden="true">✦</div>
+          <div class="kicker">Für euch von Keks &amp; Chini</div>
+          <h2 id="letter-title" tabindex="-1">Ihr seid jetzt<br><em>unsere Katzenpaten!</em></h2>
+          <p>Liebe Patentante, lieber Patenonkel,</p>
+          <p>zu Weihnachten schenken wir euch eine Patenschaft für uns beide. Keks freut sich schon auf die erste Kuschelrunde. Chini möchte vorher wissen, ob ihr Käse mitbringt.</p>
+          <p>Schön, dass ihr zu unserer Familie gehört.</p>
+          <p class="signature">Eure Keks &amp; Chini <svg class="icon" aria-hidden="true"><use href="#paw"/></svg></p>
+          <div class="letter-links"><a class="button" href="#album"><svg class="icon" aria-hidden="true"><use href="#book"/></svg>Ins Katzenalbum</a><a class="text-link" href="#karte">Karte schließen</a></div>
+        </section>
+
+        <section id="album" class="panel album" aria-labelledby="album-title" hidden>
+          <div class="album-copy">
+            <div class="kicker"><span aria-hidden="true">✦</span> Unser Katzenalbum</div>
+            <h2 id="album-title" tabindex="-1">Keks <em>&amp; Chini</em></h2>
+            <dl class="facts">
+              <div><dt>20. April 2020</dt><dd>An diesem Tag kamen wir beide auf die Welt.</dd></div>
+              <div><dt>20. September 2020</dt><dd>Wir sind in die Spixstraße gezogen. Seitdem feiern wir jedes Jahr am 20. September unseren <strong>Mauzi Day</strong>.</dd></div>
+              <div><dt>Was uns glücklich macht</dt><dd>Chini liebt Käse. Für Keks gibt es nichts Schöneres als eine ausgiebige Kuschelrunde.</dd></div>
+            </dl>
+            <a class="text-link album-back" href="#karte">Zur Weihnachtskarte</a>
+          </div>
+          <div class="album-art"><img src={portrait.src} width={portrait.width} height={portrait.height} alt="Die beiden Katzen als gezeichnetes Winterporträt."><span>Weihnachten in der Spixstraße</span></div>
+        </section>
+      </div>
+    </main>
+    <footer><span aria-hidden="true"></span><p>Mit Liebe aus der Spixstraße</p><span aria-hidden="true"></span></footer>
+  </div>
+
+  <!-- Runs synchronously (not as a deferred module) so a deep link like #album never flashes the cover first. -->
+  <script is:inline>
+    const panels = Array.from(document.querySelectorAll(".panel"));
+    const albumLink = document.querySelector(".album-link");
+    const albumBack = document.querySelector(".album-back");
+    const validPages = panels.map(panel => panel.id);
+    let previousPage = "karte";
+
+    function showPage(moveFocus) {
+      const page = location.hash.slice(1);
+      const target = validPages.includes(page) ? page : "karte";
+      if (target === "album") {
+        albumBack.href = previousPage === "brief" ? "#brief" : "#karte";
+        albumBack.textContent = previousPage === "brief" ? "Zur offenen Karte" : "Zur Weihnachtskarte";
+        albumLink.setAttribute("aria-current", "page");
+      } else {
+        albumLink.removeAttribute("aria-current");
+      }
+      for (const panel of panels) panel.hidden = panel.id !== target;
+      if (moveFocus) {
+        document.querySelector("#" + target + " [tabindex]").focus({preventScroll:true});
+        window.scrollTo({top:0, behavior:"instant"});
+      }
+      previousPage = target;
+    }
+    window.addEventListener("hashchange", () => showPage(true));
+    showPage(false);
+  </script>
+</body>
+</html>

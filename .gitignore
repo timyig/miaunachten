@@ -1,0 +1,7 @@
+node_modules/
+dist/
+.astro/
+.DS_Store
+
+# Original single-file export the site was refactored from
+Weihnachtspost-Keks-und-Chini.html
