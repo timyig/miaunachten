@@ -94,9 +94,14 @@ footer p {margin:0;font:italic 1.12rem/1.5 var(--display)}
 .album {display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);align-items:center;gap:3.75rem;padding:4.7rem clamp(2.4rem,7.3vw,6.3rem)}
 .album h2 {font-size:clamp(3rem,5.1vw,4.5rem);line-height:1.1;margin:.75rem 0 1.5rem}
 .facts {margin:0}
-.facts div {border-top:1px solid #b4a07b77;padding:.9rem 0}
+.facts > div {border-top:1px solid #b4a07b77;padding:.9rem 0}
 dt {font:600 1.28rem/1.28 var(--display)}
 dd {margin:.3rem 0 0;color:#465043;line-height:1.55}
+.snapshot-entry dd {display:flex;align-items:center;gap:1.1rem;margin-top:.6rem}
+.snapshot {flex:none;width:6.6rem;margin:0 0 .15rem .2rem;padding:.38rem .38rem .95rem;background:#fbf5e8;border:1px solid #c6bda8;box-shadow:2px 3px 8px #38281624;transform:rotate(-3deg)}
+.snapshot img,.snapshot-placeholder {display:block;width:100%;height:auto;aspect-ratio:3/4;object-fit:cover}
+.snapshot-placeholder {display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.45rem;border:1px dashed #b39d6f;background:#efe4cc;color:#775f36;font:700 .6rem/1.2 var(--body);text-transform:uppercase;letter-spacing:.14em;text-align:center}
+.snapshot-placeholder .icon {width:1.6rem;height:1.6rem;color:#a8884f}
 .album-art {transform:rotate(3deg);border:1px solid #c6bda8;box-shadow:3px 4px 10px #38281624;background:#fbf5e8;padding:.55rem .55rem .8rem;text-align:center}
 .album-art img {width:100%;height:auto;display:block}
 .album-art span {display:block;font:italic 1.04rem var(--display);padding-top:.6rem}
@@ -124,7 +129,7 @@ dd {margin:.3rem 0 0;color:#465043;line-height:1.55}
  footer{margin:1.1rem 0 1.25rem;gap:.7rem}footer p{font-size:1rem}footer span{width:1.5rem}
  .letter{padding:2rem 1.8rem}.letter h2{margin:.85rem 0 1.25rem;font-size:clamp(2.45rem,9.5vw,3.55rem)}
  .letter p{font-size:1.02rem}.letter-links{flex-direction:column;gap:.15rem}.letter .signature{font-size:1.4rem}
- .album{display:flex;flex-direction:column;gap:1.55rem;padding:2.6rem 1.9rem 2.4rem}.album h2{font-size:3.1rem}.album-art{width:min(72%,14rem)}
+ .album{display:flex;flex-direction:column;gap:1.55rem;padding:2.6rem 1.9rem 2.4rem}.album h2{font-size:3.1rem}.album-art{width:min(72%,14rem)}.snapshot{width:5.8rem}
 }
 @media(max-width:420px){h1 br{display:block}h1 em:before{content:""}h1{font-size:clamp(2.75rem,11.3vw,3.1rem)}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}

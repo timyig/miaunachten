@@ -21,3 +21,5 @@ Pushing to `main` deploys automatically via `.github/workflows/deploy.yml`.
 - `src/styles/global.css` – all styles
 - `src/assets/` – textures and the portrait illustration (fingerprinted at build time)
 - `public/favicon.svg` – favicon
+
+

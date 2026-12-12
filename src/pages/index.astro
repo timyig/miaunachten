@@ -1,6 +1,15 @@
 ---
 import "../styles/global.css";
+import { Image } from "astro:assets";
 import portrait from "../assets/keks-und-chini.webp";
+
+// Drop a photo named selfie.jpg / .jpeg / .png / .webp / .avif into src/assets/
+// and it replaces the "Foto folgt" placeholder in the album (resized at build time).
+const selfieFiles = import.meta.glob<{ default: ImageMetadata }>(
+  "../assets/selfie.{jpg,jpeg,png,webp,avif}",
+  { eager: true },
+);
+const selfie = Object.values(selfieFiles)[0]?.default;
 
 const favicon = `${import.meta.env.BASE_URL.replace(/\/?$/, "/")}favicon.svg`;
 ---
@@ -21,6 +30,7 @@ const favicon = `${import.meta.env.BASE_URL.replace(/\/?$/, "/")}favicon.svg`;
   <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
     <symbol id="paw" viewBox="0 0 32 32"><g fill="currentColor"><ellipse cx="6.1" cy="12.6" rx="3.15" ry="4.25" transform="rotate(-25 6.1 12.6)"/><ellipse cx="12" cy="7.5" rx="3.25" ry="4.75" transform="rotate(-10 12 7.5)"/><ellipse cx="20.2" cy="7.5" rx="3.25" ry="4.75" transform="rotate(10 20.2 7.5)"/><ellipse cx="26" cy="12.6" rx="3.1" ry="4.25" transform="rotate(25 26 12.6)"/><path d="M7.1 23.2c0-3.1 2.5-4.9 4.1-7.5 2-3.3 7.5-3.6 9.6.1 1.4 2.4 4.2 4.6 4.2 7.4 0 3.9-3.3 5.2-6 4.1-2.6-1-3.4-1-5.8 0-3.5 1.3-6.1-.6-6.1-4.1z"/></g></symbol>
     <symbol id="envelope" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><rect x="2.5" y="5" width="19" height="14" rx="1.7"/><path d="m3.3 6 8.7 7 8.7-7"/></g></symbol>
+    <symbol id="camera" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M3 8.2c0-.9.7-1.6 1.6-1.6h2.6l1.5-2.1h6.6l1.5 2.1h2.6c.9 0 1.6.7 1.6 1.6v9.7c0 .9-.7 1.6-1.6 1.6H4.6c-.9 0-1.6-.7-1.6-1.6Z"/><circle cx="12" cy="12.9" r="3.6"/></g></symbol>
     <symbol id="book" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M12 5.6C8.7 3.9 5.6 3.9 2.5 5v13c3.2-.9 6.3-.9 9.5 1.1 3.2-2 6.3-2 9.5-1.1V5c-3.1-1.1-6.2-1.1-9.5.6ZM12 5.6v13.5"/></g></symbol>
   </svg>
 
@@ -65,6 +75,17 @@ const favicon = `${import.meta.env.BASE_URL.replace(/\/?$/, "/")}favicon.svg`;
             <dl class="facts">
               <div><dt>20. April 2020</dt><dd>An diesem Tag kamen wir beide auf die Welt.</dd></div>
               <div><dt>20. September 2020</dt><dd>Wir sind in die Spixstraße gezogen. Seitdem feiern wir jedes Jahr am 20. September unseren <strong>Mauzi Day</strong>.</dd></div>
+              <div class="snapshot-entry">
+                <dt>12. Dezember 2026</dt>
+                <dd>
+                  <figure class="snapshot">
+                    {selfie
+                      ? <Image src={selfie} width={360} alt="Unser erstes gemeinsames Selfie." />
+                      : <span class="snapshot-placeholder"><svg class="icon" aria-hidden="true"><use href="#camera"/></svg>Foto folgt</span>}
+                  </figure>
+                  <span>Unser erstes gemeinsames Selfie.</span>
+                </dd>
+              </div>
               <div><dt>Was uns glücklich macht</dt><dd>Chini liebt Käse. Für Keks gibt es nichts Schöneres als eine ausgiebige Kuschelrunde.</dd></div>
             </dl>
             <a class="text-link album-back" href="#karte">Zur Weihnachtskarte</a>
